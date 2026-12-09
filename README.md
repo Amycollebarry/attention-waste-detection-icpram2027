@@ -75,7 +75,7 @@ converts it.
 | `v8s_cbam_neck_cot` | + CBAM in the neck and CoT before the head: placement D (DSYOLO-Trash) |
 | `yolo11s`, `yolov10s` | retrained baselines |
 
-Common protocol (details in `docs/protocol.md`): COCO-pretrained weights, 40 epochs, image size 640, batch 16,
+Common protocol (details in [`docs/protocol.md`](docs/protocol.md)): COCO-pretrained weights, 40 epochs, image size 640, batch 16,
 early stopping with patience 15, optimizer `auto`, deterministic mode, seeds 0, 1 and 2. Each session writes
 `resultats_<date>.csv` (one row per run) and `runs_<date>.zip` (best weights and test predictions).
 
