@@ -1,0 +1,11 @@
+{
+ "rule": "seed 0 of both models; images with >=1 rigid-plastic object; 3 largest gains in correctly detected rigid-plastic objects (IoU>=0.5, conf>=0.25) and 1 largest loss; ties: more rigid objects, then file name; at most one image per video sequence",
+ "gains": [
+  "01_frame_039900",
+  "05_frame_000561",
+  "09_frame_003090"
+ ],
+ "losses": [
+  "09_frame_003480"
+ ]
+}

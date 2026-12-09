@@ -1,0 +1,51 @@
+modele,vraie_classe,n_gt,pred_cardboard_%,pred_soft_plastic_%,pred_rigid_plastic_%,pred_metal_%,pred_background_%
+v8s_cbam,cardboard,3449.0,61.3,1.2,0.2,0.0,37.2
+v8s_cbam,soft_plastic,1250.0,7.1,47.1,7.0,0.4,38.3
+v8s_cbam,rigid_plastic,315.0,8.1,31.4,33.9,0.6,25.9
+v8s_cbam,metal,63.0,8.5,6.9,9.0,22.8,52.9
+v8s_cbam,FAUX POSITIFS (fond),,2189.7,572.3,164.0,30.3,
+v8s_cbam_cot,cardboard,3449.0,58.5,1.8,0.1,0.0,39.5
+v8s_cbam_cot,soft_plastic,1250.0,5.8,52.4,4.1,0.4,37.4
+v8s_cbam_cot,rigid_plastic,315.0,6.7,35.1,26.3,0.8,31.0
+v8s_cbam_cot,metal,63.0,11.1,5.8,6.3,22.2,54.5
+v8s_cbam_cot,FAUX POSITIFS (fond),,1884.0,599.0,92.0,17.7,
+v8s_cbam_neck,cardboard,3449.0,61.3,1.6,0.2,0.1,36.9
+v8s_cbam_neck,soft_plastic,1250.0,6.0,49.8,4.9,0.6,38.7
+v8s_cbam_neck,rigid_plastic,315.0,8.0,32.9,31.4,1.4,26.2
+v8s_cbam_neck,metal,63.0,7.9,5.3,3.7,25.4,57.7
+v8s_cbam_neck,FAUX POSITIFS (fond),,2281.3,582.0,107.3,34.3,
+v8s_cbam_neck_cot,cardboard,3449.0,56.2,1.7,0.2,0.1,41.7
+v8s_cbam_neck_cot,soft_plastic,1250.0,5.5,50.5,6.0,0.5,37.5
+v8s_cbam_neck_cot,rigid_plastic,315.0,4.3,32.0,35.9,0.6,27.2
+v8s_cbam_neck_cot,metal,63.0,9.0,7.4,6.9,24.3,52.4
+v8s_cbam_neck_cot,FAUX POSITIFS (fond),,1717.3,587.0,134.3,18.3,
+v8s_cot,cardboard,3449.0,60.1,1.8,0.2,0.1,37.8
+v8s_cot,soft_plastic,1250.0,5.3,53.5,4.3,0.3,36.6
+v8s_cot,rigid_plastic,315.0,5.0,39.2,29.8,0.7,25.3
+v8s_cot,metal,63.0,7.9,6.3,7.4,25.9,52.4
+v8s_cot,FAUX POSITIFS (fond),,2032.7,718.3,114.7,30.3,
+v8s_cot_bb,cardboard,3449.0,59.5,1.7,0.2,0.0,38.5
+v8s_cot_bb,soft_plastic,1250.0,5.6,50.3,5.1,0.7,38.3
+v8s_cot_bb,rigid_plastic,315.0,5.3,33.0,34.4,1.1,26.2
+v8s_cot_bb,metal,63.0,10.1,3.7,4.8,31.2,50.3
+v8s_cot_bb,FAUX POSITIFS (fond),,1944.7,546.7,113.3,28.7,
+v8s_cot_p5,cardboard,3449.0,59.2,1.5,0.1,0.1,39.0
+v8s_cot_p5,soft_plastic,1250.0,5.3,48.6,5.2,0.6,40.4
+v8s_cot_p5,rigid_plastic,315.0,7.3,30.5,31.3,1.3,29.6
+v8s_cot_p5,metal,63.0,13.2,7.4,7.9,24.9,46.6
+v8s_cot_p5,FAUX POSITIFS (fond),,1946.7,601.3,113.3,25.0,
+v8s_vanilla,cardboard,3449.0,58.5,1.8,0.2,0.1,39.4
+v8s_vanilla,soft_plastic,1250.0,5.6,52.9,4.7,0.3,36.6
+v8s_vanilla,rigid_plastic,315.0,7.8,39.6,29.1,0.7,22.8
+v8s_vanilla,metal,63.0,5.3,12.2,8.5,19.6,54.5
+v8s_vanilla,FAUX POSITIFS (fond),,1940.7,648.3,127.0,24.7,
+yolo11s,cardboard,3449.0,59.8,1.2,0.1,0.1,38.8
+yolo11s,soft_plastic,1250.0,5.2,50.7,4.5,0.5,39.0
+yolo11s,rigid_plastic,315.0,5.7,34.1,31.7,1.0,27.5
+yolo11s,metal,63.0,8.5,5.8,4.2,23.3,58.2
+yolo11s,FAUX POSITIFS (fond),,1873.3,506.7,88.7,19.0,
+yolov10s,cardboard,3449.0,60.7,1.2,0.0,0.0,38.1
+yolov10s,soft_plastic,1250.0,5.5,48.2,4.3,0.5,41.5
+yolov10s,rigid_plastic,315.0,4.8,30.8,26.3,2.2,35.9
+yolov10s,metal,63.0,3.2,3.2,1.6,23.8,68.3
+yolov10s,FAUX POSITIFS (fond),,1922.0,430.0,76.0,21.0,

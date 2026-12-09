@@ -1,0 +1,4 @@
+run,modele,seed,ultralytics,gpu,statut,duree_h,best_epoch,derniere_epoch,val_mAP50,val_mAP50_95,test_mAP50,test_mAP50_95,test_P,test_R,AP50_cardboard,AP50_95_cardboard,AP50_soft_plastic,AP50_95_soft_plastic,AP50_rigid_plastic,AP50_95_rigid_plastic,AP50_metal,AP50_95_metal,gammas,params_M,GFLOPs,lat_gpu_ms,lat_cpu_ms
+v8s_vanilla_s0,v8s_vanilla,0,8.4.163,Tesla T4,ok,0.62,31,40,0.3206,0.2096,0.39,0.2777,0.4553,0.4204,0.5199,0.3691,0.5013,0.3415,0.3097,0.2285,0.2292,0.1715,,11.137,28.65,10.61,126.52
+v8s_vanilla_s1,v8s_vanilla,1,8.4.163,Tesla T4,ok,0.57,26,40,0.3528,0.2309,0.3976,0.286,0.4664,0.414,0.5189,0.3632,0.4967,0.3378,0.3237,0.239,0.2512,0.204,,,,,
+v8s_vanilla_s2,v8s_vanilla,2,8.4.163,Tesla T4,ok,0.57,37,40,0.3508,0.2376,0.3876,0.275,0.496,0.3797,0.5004,0.3567,0.4867,0.3294,0.3557,0.2668,0.2074,0.1473,,,,,

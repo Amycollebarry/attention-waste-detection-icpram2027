@@ -1,0 +1,43 @@
+\begin{tikzpicture}[
+  font=\scriptsize, >=stealth,
+  blk/.style={draw, rounded corners=1pt, minimum height=7mm, minimum width=14mm, align=center, fill=white},
+  stage/.style={blk, fill=gray!12},
+  att/.style={draw, rounded corners=1pt, minimum height=3.6mm, minimum width=14mm, inner sep=1pt, align=center, font=\tiny},
+  cbam/.style={att, fill=blue!13, draw=blue!60!black},
+  cotA/.style={att, fill=red!13, draw=red!60!black},
+  cotB/.style={att, fill=orange!20, draw=orange!70!black},
+  cotN/.style={att, fill=violet!12, draw=violet!70!black},
+  lab/.style={font=\tiny\itshape, text=black!65}]
+% backbone
+\node[blk] (in) at (0,0) {Input\\640$\times$640};
+\node[blk] (stem) at (2.0,0) {Conv stem};
+\node[stage] (b3) at (4.0,0) {C2f -- P3\\layer 4};
+\node[stage] (b4) at (6.0,0) {C2f -- P4\\layer 6};
+\node[stage] (b5) at (8.0,0) {C2f -- P5\\layer 8};
+\node[stage] (sppf) at (10.0,0) {SPPF -- P5\\layer 9};
+\foreach \a/\b in {in/stem,stem/b3,b3/b4,b4/b5,b5/sppf} \draw[->] (\a) -- (\b);
+\foreach \s in {b3,b4,b5}{
+  \node[cbam, above=0.8mm of \s] (c1\s) {CBAM};
+  \node[cotA, above=0.6mm of c1\s] (c2\s) {CoT (A)};
+}
+\node[cotB, above=0.8mm of sppf] (cB) {CoT (B)};
+% neck
+\node[draw, rounded corners=1pt, fill=gray!5, minimum height=6mm, minimum width=78mm, align=center] (neck) at (7.0,-1.55) {PAN-FPN neck (top-down and bottom-up fusion)};
+\draw[->] (b3) -- (b3|-neck.north); \draw[->] (b4) -- (b4|-neck.north); \draw[->] (sppf) -- (sppf|-neck.north);
+\node[stage] (n15) at (4.5,-3.0) {C2f -- P3\\layer 15};
+\node[stage] (n18) at (7.0,-3.0) {C2f -- P4\\layer 18};
+\node[stage] (n21) at (9.5,-3.0) {C2f -- P5\\layer 21};
+\foreach \s in {n15,n18,n21}{
+  \draw[->] (\s|-neck.south) -- (\s);
+  \node[cotN, below=0.8mm of \s] (cn\s) {CoT (neck)};
+}
+\node[draw, rounded corners=1pt, minimum height=6mm, minimum width=63mm, align=center] (det) at (7.0,-4.75) {Decoupled anchor-free detection head (P3, P4, P5)};
+\foreach \s in {n15,n18,n21} \draw[->] (cn\s) -- (cn\s|-det.north);
+% wrapper inset
+\node[draw, rounded corners=2pt, fill=gray!5, align=left, anchor=north west, inner sep=3pt] at (-0.75,-1.2)
+ {\textbf{Wrapped block}\\(same layer index)\\[2pt]
+  $y = B(x) + \gamma\,A\big(B(x)\big)$\\[1pt]
+  $\gamma = 0$ at initialisation\\[2pt]
+  $B$: pretrained C2f / SPPF\\
+  $A$: CBAM or CoT};
+\end{tikzpicture}
