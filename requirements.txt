@@ -1,0 +1,8 @@
+ultralytics==8.4.163
+ultralytics-platform==0.1.65
+ultralytics-thop==2.1.6
+# evaluation and figures
+numpy
+pandas
+matplotlib
+pillow
