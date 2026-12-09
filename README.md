@@ -13,7 +13,7 @@ benchmark, for which classes, and whether the effect depends on where the module
   starts exactly as the COCO-pretrained YOLOv8s;
 - all models share one training protocol and three seeds, and are compared with retrained YOLO11s and YOLOv10s;
 - uncertainty is estimated with a paired bootstrap over the test images, and with a two-level bootstrap
-  (seeds, then images) on SortWaste;
+  (seeds, then images);
 - the best placement is then tested, without any tuning, on a second industrial dataset, SortWaste.
 
 ## Main results
@@ -26,6 +26,7 @@ ZeroWaste-f, test split (929 images), mean ± standard deviation over three seed
 | YOLOv8s + CoT in the backbone (A) | 41.8 ± 0.4 | 30.4 ± 0.1 | 13.06 | 31.9 |
 | YOLOv8s + CBAM and CoT in the neck (D, DSYOLO-Trash configuration) | 41.4 ± 1.8 | 30.3 ± 1.5 | 13.10 | 32.0 |
 | YOLO11s | 41.6 ± 0.6 | 30.1 ± 0.3 | 9.43 | 21.7 |
+| YOLOv10s | 41.6 ± 0.5 | 30.1 ± 0.9 | 8.07 | 24.9 |
 
 The paper gives all ten models, per-class AP, confusion matrices and confidence intervals.
 
@@ -39,36 +40,6 @@ SortWaste, test split (776 images), same protocol, no tuning:
 
 On SortWaste, the gain of A is smaller and not consistent across seeds (two-level 95 % CI of the mAP50 gain:
 [−1.8, 3.8]).
-
-## Repository structure
-
-```
-attention_modules.py          CBAM, CoT and the zero-initialized residual wrapper; make_trainer(variant)
-requirements.txt              pinned Ultralytics version used for every run (8.4.163)
-data/prepare_zerowaste.py     ZeroWaste-f COCO annotations -> YOLO labels + data.yaml
-notebooks/
-  train_zerowaste_kaggle.ipynb  training + test evaluation on ZeroWaste-f (Kaggle, T4 GPU)
-  train_sortwaste_kaggle.ipynb  same for SortWaste (downloads the dataset)
-evaluation/
-  eval_lib.py, eval_lib_sw.py   COCO-style box evaluation and bootstrap (ZeroWaste-f, any COCO ground truth)
-  analyse_zerowaste.py          re-evaluation, AP by object size, paired bootstrap (ZeroWaste-f)
-  confusion_zerowaste.py        confusion matrices (IoU >= 0.5, confidence >= 0.25)
-  attention_contribution.py     relative size of the attention branch, ||γ·A(B(x))|| / ||B(x)||
-  analyse_sortwaste.py          SortWaste summary, image-level and two-level bootstrap, confusions
-figures/
-  fig1_architecture.tex         TikZ body of Figure 1
-  fig2_confusion.py             Figure 2 (confusion matrices)
-  fig3_qualitative.py           Figure 3 (qualitative examples), images chosen by the rule in fig3_selection.json
-results/
-  zerowaste/runs/               one CSV per training session, one row per run
-  zerowaste/analysis/           outputs of the evaluation scripts on ZeroWaste-f
-  sortwaste/                    per-run CSVs and analysis outputs on SortWaste
-docs/protocol.md              training protocol, hyperparameters and statistical analysis
-```
-
-File and column names in `results/` are partly in French: `resultats` = results, `modele` = model, `statut` = status,
-`duree_h` = training time (hours), `derniere_epoch` = last epoch, `vraie_classe` = true class, `couche` = layer,
-`IC95` = 95 % confidence interval, `2niv` / `deux_niveaux` = two-level bootstrap, `taille` = object size.
 
 ## Installation
 
@@ -88,9 +59,9 @@ Each dataset keeps its own license; they are not redistributed here.
 
 ## Training
 
-Both notebooks run on Kaggle with a T4 GPU and Internet enabled. Set `RUN_PLAN` in the configuration cell, then
-*Save & Run All*. For ZeroWaste-f, attach the converted dataset (`zw_yolo.zip`) as an input; without it, the
-notebook downloads ZeroWaste-f from Zenodo and converts it.
+Both notebooks run on Kaggle with a T4 GPU. Set `RUN_PLAN` in the configuration cell. For ZeroWaste-f, attach the
+converted dataset (`zw_yolo.zip`) as an input; without it, the notebook downloads ZeroWaste-f from Zenodo and
+converts it.
 
 | Key | Model |
 |---|---|
@@ -104,9 +75,9 @@ notebook downloads ZeroWaste-f from Zenodo and converts it.
 | `v8s_cbam_neck_cot` | + CBAM in the neck and CoT before the head: placement D (DSYOLO-Trash) |
 | `yolo11s`, `yolov10s` | retrained baselines |
 
-Common protocol: COCO-pretrained weights, 40 epochs, image size 640, batch 16, early stopping with patience 15,
-optimizer `auto`, deterministic mode, seeds 0, 1 and 2. Each session writes `resultats_<date>.csv` (one row per
-run) and `runs_<date>.zip` (best weights and test predictions).
+Common protocol (details in `docs/protocol.md`): COCO-pretrained weights, 40 epochs, image size 640, batch 16,
+early stopping with patience 15, optimizer `auto`, deterministic mode, seeds 0, 1 and 2. Each session writes
+`resultats_<date>.csv` (one row per run) and `runs_<date>.zip` (best weights and test predictions).
 
 To use a module in your own training:
 
