@@ -51,7 +51,7 @@ Every placement is reported, whatever its result.
 | Epochs (maximum) | 40 |
 | Early stopping (`patience`) | 15 (no improvement of the validation mAP50-95 for 15 epochs) |
 | Optimizer | `auto` (Ultralytics selects AdamW, lr0 = 0.00125, momentum = 0.9) |
-| Seeds | 0, 1, 2 (one complete run per seed, same hyperparameters) |
+| Seeds | 0, 1, 2 (one complete run per seed, same hyperparameters); also 3 and 4 for YOLOv8s, A, D and YOLO11s on ZeroWaste-f, and for YOLOv8s, A and YOLO11s on SortWaste |
 | Deterministic mode | on |
 | Image cache | `disk` |
 | Data-loading workers | 4 (no effect on the results) |
@@ -84,6 +84,6 @@ Default Ultralytics augmentations, identical for every model and unchanged:
 - The test predictions are re-evaluated with a COCO-style evaluation (101-point interpolation, 10 IoU thresholds,
   100 detections per image and per class), in `evaluation/`.
 - 95 % confidence intervals of the differences between models come from a paired bootstrap over the test images
-  (1,000 draws, the same draws for every model). On SortWaste, a two-level bootstrap (seeds, then images) is also
-  used, so that the intervals reflect training variability.
+  (1,000 draws, the same draws for every model). For the five-seed comparisons on ZeroWaste-f and on SortWaste, a
+  two-level bootstrap (seeds, then images) is also used, so that the intervals reflect training variability.
 - Confusion matrices are computed at IoU ≥ 0.5 and confidence ≥ 0.25.

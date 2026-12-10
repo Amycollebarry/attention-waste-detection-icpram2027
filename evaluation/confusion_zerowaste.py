@@ -34,6 +34,7 @@ def cm_run(pred_json):
         for k in np.where(~md)[0]: M[int(d[k,4]),4]+=1
     return M
 runs=sorted(Path(p).parent.name.replace('_test','') for p in glob.glob('runs/*_test/predictions.json'))
+runs=[r for r in runs if int(r.rsplit('_s',1)[1])<=2]   # seeds 0-2, as in the paper (Figure 2)
 res={r:cm_run(f'runs/{r}_test/predictions.json') for r in runs}
 np.save('cm_runs.npy',res,allow_pickle=True)
 names=OUR+['background']

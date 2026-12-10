@@ -11,7 +11,8 @@ benchmark, for which classes, and whether the effect depends on where the module
 
 - each module is added as a residual branch `y = B(x) + γ·A(B(x))` with `γ = 0` at initialization, so the network
   starts exactly as the COCO-pretrained YOLOv8s;
-- all models share one training protocol and three seeds, and are compared with retrained YOLO11s and YOLOv10s;
+- all models share one training protocol and three seeds (five for the key models), and are compared with retrained
+  YOLO11s and YOLOv10s;
 - uncertainty is estimated with a paired bootstrap over the test images, and with a two-level bootstrap
   (seeds, then images);
 - the best placement is then tested, without any tuning, on a second industrial dataset, SortWaste.
@@ -30,16 +31,27 @@ ZeroWaste-f, test split (929 images), mean ± standard deviation over three seed
 
 The paper gives all ten models, per-class AP, confusion matrices and confidence intervals.
 
-SortWaste, test split (776 images), same protocol, no tuning:
+With five seeds for the key models (mAP50 gain over YOLOv8s, COCO-style re-evaluation, 95 % CI from the two-level
+bootstrap):
+
+| Model | Gain (points) | Two-level 95 % CI | Seeds with a gain |
+|---|---|---|---|
+| A | +2.4 | [0.7, 4.0] | 5 of 5 |
+| D | +1.7 | [−0.3, 3.7] | 4 of 5 |
+| YOLO11s | +2.6 | [0.6, 4.4] | 5 of 5 |
+
+With five seeds, A keeps its gain, as YOLO11s does; D gains less consistently.
+
+SortWaste, test split (776 images), same protocol, five seeds, no tuning:
 
 | Model | mAP50 (%) | mAP50-95 (%) |
 |---|---|---|
-| YOLOv8s | 47.8 ± 1.9 | 36.2 ± 1.3 |
-| YOLOv8s + CoT in the backbone (A) | 48.9 ± 2.3 | 37.4 ± 2.0 |
-| YOLO11s | 48.5 ± 1.6 | 36.8 ± 1.4 |
+| YOLOv8s | 48.0 ± 1.9 | 36.3 ± 1.4 |
+| YOLOv8s + CoT in the backbone (A) | 49.0 ± 2.2 | 37.4 ± 1.8 |
+| YOLO11s | 49.1 ± 1.4 | 37.3 ± 1.3 |
 
-On SortWaste, the gain of A is smaller and not consistent across seeds (two-level 95 % CI of the mAP50 gain:
-[−1.8, 3.8]).
+On SortWaste, the gain of A is smaller (+1.0 mAP50 points), not consistent across seeds (two-level 95 % CI:
+[−1.6, 3.3]) and no larger than that of YOLO11s (+1.1).
 
 ## Installation
 
@@ -76,7 +88,8 @@ converts it.
 | `yolo11s`, `yolov10s` | retrained baselines |
 
 Common protocol (details in [`docs/protocol.md`](docs/protocol.md)): COCO-pretrained weights, 40 epochs, image size 640, batch 16,
-early stopping with patience 15, optimizer `auto`, deterministic mode, seeds 0, 1 and 2. Each session writes
+early stopping with patience 15, optimizer `auto`, deterministic mode, seeds 0, 1 and 2 (also 3 and 4 for YOLOv8s, A, D
+and YOLO11s on ZeroWaste-f, and for YOLOv8s, A and YOLO11s on SortWaste). Each session writes
 `resultats_<date>.csv` (one row per run) and `runs_<date>.zip` (best weights and test predictions).
 
 To use a module in your own training:
@@ -95,18 +108,21 @@ model.train(data="data.yaml", trainer=make_trainer("cot_bb"), epochs=40, imgsz=6
 Run the scripts from the repository root, with:
 
 - `gt/test_labels.json`: the ZeroWaste-f test annotations (the dataset's own COCO `labels.json`);
+- `gt/gt_zerowaste_test.json`: the same annotations, as written by the ZeroWaste notebook;
 - `gt/gt_sortwaste_test.json`: the SortWaste test annotations, written by the SortWaste notebook;
 - `runs/<run>_test/predictions.json`: the test predictions of each run.
 
 ```bash
-python evaluation/analyse_zerowaste.py     # COCO-style metrics, AP by size, paired bootstrap (1,000 draws)
-python evaluation/confusion_zerowaste.py   # confusion matrices
-python evaluation/analyse_sortwaste.py     # SortWaste: summary, image-level and two-level bootstrap, confusions
+python evaluation/analyse_zerowaste.py        # COCO-style metrics, AP by size, paired bootstrap (1,000 draws)
+python evaluation/confusion_zerowaste.py      # confusion matrices
+python evaluation/analyse_zerowaste_5seeds.py # five seeds of YOLOv8s, A, D and YOLO11s: image-level and two-level bootstrap
+python evaluation/analyse_sortwaste.py        # SortWaste: summary, image-level and two-level bootstrap, confusions
 python figures/fig2_confusion.py results/zerowaste/analysis/matrices_confusion.csv fig2_confusion.pdf
 ```
 
-The COCO-style evaluation (101-point interpolation, 10 IoU thresholds, 100 detections per image and per class)
-reproduces the Ultralytics values within 0.2 mAP points.
+`analyse_zerowaste.py` and `confusion_zerowaste.py` use seeds 0 to 2, as in the paper's tables. The COCO-style evaluation
+(101-point interpolation, 10 IoU thresholds, 100 detections per image and per class) reproduces the Ultralytics values
+within 0.2 mAP points. The outputs of these scripts and the per-run metrics are in `results/`.
 
 ## Trained models and predictions
 

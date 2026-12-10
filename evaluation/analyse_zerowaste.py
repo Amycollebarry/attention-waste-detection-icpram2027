@@ -10,6 +10,7 @@ from eval_lib import *
 gt, sidx, coco_gt = load_gt('gt/test_labels.json')
 N = len(sidx)
 runs = sorted(Path(p).parent.name.replace('_test', '') for p in glob.glob('runs/*_test/predictions.json'))
+runs = [r for r in runs if int(r.rsplit('_s', 1)[1]) <= 2]   # the paper's tables use seeds 0-2 (see analyse_zerowaste_5seeds.py)
 def model_of(r): return r.rsplit('_s', 1)[0]
 
 cache = Path('matches.pkl')

@@ -1,0 +1,13 @@
+comparison,metric,seeds,diff,ci_img_lo,ci_img_hi,ci_2niv_lo,ci_2niv_hi
+v8s_cot_bb - v8s_vanilla,mAP50,5,2.43,1.2,3.5,0.7,4.0
+v8s_cot_bb - v8s_vanilla,mAP50-95,5,2.15,1.2,3.0,0.7,3.5
+v8s_cbam_neck_cot - v8s_vanilla,mAP50,5,1.74,0.6,2.6,-0.3,3.7
+v8s_cbam_neck_cot - v8s_vanilla,mAP50-95,5,1.66,0.8,2.4,-0.2,3.5
+yolo11s - v8s_vanilla,mAP50,5,2.59,1.1,3.9,0.6,4.4
+yolo11s - v8s_vanilla,mAP50-95,5,2.2,1.0,3.3,0.7,3.7
+v8s_cot_bb - yolo11s,mAP50,5,-0.15,-1.7,1.4,-2.1,2.1
+v8s_cot_bb - yolo11s,mAP50-95,5,-0.05,-1.3,1.2,-1.5,1.7
+v8s_cbam_neck_cot - yolo11s,mAP50,5,-0.85,-2.2,0.5,-2.9,1.2
+v8s_cbam_neck_cot - yolo11s,mAP50-95,5,-0.54,-1.6,0.6,-2.3,1.2
+v8s_cbam_neck_cot - v8s_cot_bb,mAP50,5,-0.7,-1.8,0.3,-2.9,1.2
+v8s_cbam_neck_cot - v8s_cot_bb,mAP50-95,5,-0.49,-1.4,0.3,-2.4,1.3
