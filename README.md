@@ -2,7 +2,7 @@
 
 Code, training protocol and results of the paper:
 
-> Amy Collé Barry, Chérif Diallo and Zeynab Thiam.
+> Amy Collé Barry, Cherif Diallo and Zeynab Thiam.
 > **Attention Modules for Waste Detection: A Controlled Ablation of CBAM and CoT Blocks in YOLOv8 on ZeroWaste-f.**
 > International Conference on Pattern Recognition Applications and Methods (ICPRAM 2027), SciTePress.
 
@@ -138,7 +138,7 @@ which is distributed under AGPL-3.0.
 
 ```bibtex
 @inproceedings{barry2027attention,
-  author    = {Barry, Amy Coll{\'e} and Diallo, Ch{\'e}rif and Thiam, Zeynab},
+  author    = {Barry, Amy Coll{\'e} and Diallo, Cherif and Thiam, Zeynab},
   title     = {Attention Modules for Waste Detection: A Controlled Ablation of {CBAM} and {CoT} Blocks in {YOLOv8} on {ZeroWaste-f}},
   booktitle = {Proceedings of the International Conference on Pattern Recognition Applications and Methods (ICPRAM)},
   publisher = {SciTePress},
